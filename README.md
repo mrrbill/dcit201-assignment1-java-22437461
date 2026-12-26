@@ -11,7 +11,11 @@ https://github.com/mrrbill/dcit201-assignment1-java-22437461.git
 ## How to run
 
 ### Question 1
-
+```text
+cd q1-encapsulation
+javac *.java
+java WalletTest
+```
 
 ### Question 2
 
@@ -27,7 +31,28 @@ https://github.com/mrrbill/dcit201-assignment1-java-22437461.git
 ### Question 1 output
 
 ```text
+Valid Deposit: true
+Invalid Deposit: false
+Wrong PIN Withdrawal: false
+Successful Withdrawal: true
+Successful Transfer: true
+Withdrawal Above Balance: false
+Additional Deposit: true
+Withdrawal Above Daily Limit: false
+PIN Changed: true
+Withdrawal With Old PIN: false
+Transfer To Same Wallet: false
+PIN Change With Wrong Old PIN: false
+Invalid Phone Number: Phone number must be 10 digits starting with 0
+Invalid 3-Digit PIN: PIN must contain exactly 4 digits
 
+===== FINAL WALLET DETAILS =====
+Ama Mensah (024****567): GHS 6000.00
+Kwame Asante (055****543): GHS 1000.00
+
+===== TRANSACTION COUNTS =====
+Ama Transactions: 4
+Kwame Transactions: 1
 ```
 
 ### Question 2 output
@@ -51,7 +76,20 @@ https://github.com/mrrbill/dcit201-assignment1-java-22437461.git
 ## README answers
 
 ### Question 1 answers
+Why is there no setBalance() method?
 
+A setBalance() method would allow someone to change the wallet balance directly without following the rules in deposit() and withdraw(). These methods validate transactions and update the transaction count. A setter could bypass those checks and cause incorrect transaction records.
+
+Why is there no getPin() method?
+
+The PIN is confidential and should not be accessible outside the MoMoWallet class. If someone could read it, they could use it to attempt unauthorized withdrawals or transfers. No external class needs the PIN because the wallet checks it internally.
+
+What would happen if balance were public?
+
+If balance were public, another class could execute:
+wallet1.balance = 1000000;
+
+This would change the wallet balance to GHS 1,000,000 without making a deposit or increasing the transaction count. It would bypass the security and transaction rules.
 
 ### Question 2 answers
 
