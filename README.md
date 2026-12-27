@@ -31,7 +31,9 @@ java PayrollTest
 
 
 ### Question 4
-
+cd q4-abstraction
+javac *.java
+java NotificationTest
 
 ## Output
 
@@ -105,7 +107,20 @@ Yaw Owusu is on a fixed amount.
 ### Question 4 output
 
 ```text
+===== SENDING NOTIFICATIONS =====
+Channel: SMS | Recipient: 0241234567 | Message: Your examination results are ... | Cost: GHS 0.05
+Channel: Email | Recipient: student@gmail.com | Message: Dear student, your registrati... | Cost: GHS 0.00
+Channel: Push Notification | Recipient: tok_123456789 | Message: You have received a new notifi... | Cost: GHS 0.00
+Failed: Invalid recipient for SMS
+Channel: SMS | Recipient: 0559876543 | Message: Dear student, this is an impor... | Cost: GHS 0.10
 
+===== TOTAL NOTIFICATION COST =====
+Total Cost: GHS 0.15
+
+===== SCHEDULING NOTIFICATIONS =====
+SMS scheduled for 2027-01-05 08:00
+Email scheduled for 2027-01-05 08:00
+SMS scheduled for 2027-01-05 08:00
 ```
 
 ## README answers
@@ -167,7 +182,22 @@ C. Why does each employee print the correct role even though the array type is E
 Although the array is declared as Employee[], it contains objects of different subclasses. When toString() calls getRole() and calculatePay(), Java executes the overridden methods belonging to each actual object. This is called dynamic method dispatch, and it allows each employee to display the correct role and calculate their own pay.
 
 ### Question 4 answers
+A. Try creating an object of Notification
 
+```text
+NotificationTest.java:62: error: Notification is abstract; cannot be instantiated
+    Notification notification = new Notification(
+                                ^
+1 error
+```
+The error occurs because Notification is an abstract class. Abstract classes cannot be instantiated directly using the new keyword. They are designed to serve as parent classes for other classes. Therefore, we must create objects of concrete subclasses such as SmsNotification, EmailNotification or PushNotification
+
+. Why is Notification an abstract class while Schedulable is an interface?
+You can write:
+
+Notification is an abstract class because all notification types share common properties such as recipient and message, as well as common functionality such as the send() method. It provides a common foundation for the notification subclasses while requiring them to implement their own channel, validation and cost methods.
+
+Schedulable is an interface because it only defines a capability that certain notification types can perform. SMS and email notifications implement this capability, while push notifications do not. An interface allows classes to share this capability without requiring them to inherit from another parent class.
 
 ## AI use statement
 
