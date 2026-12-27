@@ -200,4 +200,10 @@ Notification is an abstract class because all notification types share common pr
 Schedulable is an interface because it only defines a capability that certain notification types can perform. SMS and email notifications implement this capability, while push notifications do not. An interface allows classes to share this capability without requiring them to inherit from another parent class.
 
 ## AI use statement
+I used two AI tools, Claude and ChatGPT, as learning assistants for this assignment.
 
+ChatGPT explained the four Object-Oriented Programming concepts and guided me through writing the code line by line, including how to structure each class and what each part does. It also suggested explanations for my README answers.
+
+Claude created the folder structure, empty Java files and README headings. It also broke down the requirements, gave me hints and short code snippets, reviewed most of my Q1, Q2 and Q4 classes, pointed out mistakes, suggested test cases and helped me use Git and GitHub.
+
+I typed, compiled and tested the programs myself, and the outputs and compiler errors in this README are from my own computer.
