@@ -58,7 +58,18 @@ Kwame Transactions: 1
 ### Question 2 output
 
 ```text
-
+Reg: GR-1234-24 | Capacity: 15 | Route: Circle to Madina
+Fare for 20 km: GHS 21.00
+--------------------------------
+Reg: GR-5678-24 | Capacity: 4 | A/C: Yes
+Fare for 20 km: GHS 48.00
+--------------------------------
+Reg: GR-9012-24 | Capacity: 45 | Company: STC
+Fare for 20 km: GHS 50.00
+--------------------------------
+Reg: GR-3456-24 | Capacity: 30 | Company: VIP Jeoun | Wi-Fi: Yes
+Fare for 20 km: GHS 90.00
+--------------------------------
 ```
 
 ### Question 3 output
