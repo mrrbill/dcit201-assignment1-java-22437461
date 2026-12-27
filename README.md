@@ -25,6 +25,10 @@ java VehicleTest
 
 ### Question 3
 
+cd q3-polymorphism
+javac *.java
+java PayrollTest
+
 
 ### Question 4
 
@@ -78,7 +82,24 @@ Fare for 20 km: GHS 90.00
 ### Question 3 output
 
 ```text
+===== EMPLOYEE DETAILS =====
+Staff ID: EMP001 | Name: Ama Mensah | Role: Salaried | Pay: GHS 3000.00
+Staff ID: EMP002 | Name: Kwame Asante | Role: Hourly | Pay: GHS 3800.00
+Staff ID: EMP003 | Name: Akosua Boateng | Role: Commission | Pay: GHS 2500.00
+Staff ID: EMP004 | Name: Yaw Owusu | Role: Intern | Pay: GHS 1200.00
 
+===== TOTAL PAYROLL =====
+Total Payroll: GHS 10500.00
+
+===== BONUS CALCULATIONS =====
+10% Bonus for Ama: GHS 300.00
+20% Bonus for Ama: GHS 600.00
+
+===== EMPLOYEE DESCRIPTIONS =====
+Ama Mensah is on a fixed amount.
+Kwame Asante worked 180.0 hours.
+Akosua Boateng made sales of GHS 10000.00.
+Yaw Owusu is on a fixed amount.
 ```
 
 ### Question 4 output
@@ -133,6 +154,17 @@ C. Explaining the error
 
 ### Question 3 answers
 
+A. Compile-time polymorphism
+
+Compile-time polymorphism is demonstrated through method overloading in the Payroll class. The calculateBonus() method has two versions: one accepts an employee and calculates a 10% bonus, while the other accepts an employee and a percentage to calculate a custom bonus. Java determines which method to call based on the arguments supplied.
+
+B. Run-time polymorphism
+
+Run-time polymorphism is demonstrated through method overriding in the employee subclasses. The HourlyEmployee and CommissionEmployee classes override calculatePay() and getRole(), while Intern overrides getRole(). Java determines which implementation to execute based on the actual object created.
+
+C. Why does each employee print the correct role even though the array type is Employee[]?
+
+Although the array is declared as Employee[], it contains objects of different subclasses. When toString() calls getRole() and calculatePay(), Java executes the overridden methods belonging to each actual object. This is called dynamic method dispatch, and it allows each employee to display the correct role and calculate their own pay.
 
 ### Question 4 answers
 
