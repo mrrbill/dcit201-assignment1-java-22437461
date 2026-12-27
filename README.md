@@ -18,7 +18,10 @@ java WalletTest
 ```
 
 ### Question 2
-
+       
+cd q2-inheritance
+javac *.java
+java VehicleTest
 
 ### Question 3
 
@@ -103,6 +106,29 @@ wallet1.balance = 1000000;
 This would change the wallet balance to GHS 1,000,000 without making a deposit or increasing the transaction count. It would bypass the security and transaction rules.
 
 ### Question 2 answers
+
+ A.Class hierarchy
+                 Vehicle
+                    |
+        -------------------------
+        |          |            |
+      Trotro      Taxi     IntercityBus
+                                |
+                              VipBus
+
+
+
+
+  B. Attempt to override getRegistrationNumber()
+```text
+Taxi.java:37: error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
+    public String getRegistrationNumber() {
+                  ^
+  overridden method is final
+1 error
+```
+C. Explaining the error 
+ The error occurs because getRegistrationNumber() was declared as final in the Vehicle class. In Java, a final method can be inherited by subclasses, but it cannot be overridden. Therefore, Taxi cannot provide its own implementation of this method. This helps protect the registration number method from being changed by subclasses
 
 
 ### Question 3 answers
